@@ -1,45 +1,28 @@
-# 🎬 Netflix Data Analysis (Refactored)
+# A historical Netflix catalogue
 
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange)
-![Status](https://img.shields.io/badge/Status-Completed-green)
+Exploratory analysis by Armel Stéphane Novak KI. The refactored notebook compares formats, recorded addition dates, country fields and movie durations. It uses the public Kaggle snapshot published by Shivam Bansal. The last recorded addition is 25 September 2021.
 
-## 📄 Overview
+## Reproduce the analysis
 
-This project is a **comprehensive refactoring** of an exploratory data analysis on the Netflix dataset. 
-While the initial analysis provided basic insights, this version implements **advanced data cleaning techniques**, robust feature engineering, and professional-grade visualizations to derive clearer business insights.
+```bash
+git clone https://github.com/ArmelKI/Netflix_data_Analysis_V2.git
+cd Netflix_data_Analysis_V2
+git switch codex/catalogue-reproductible
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+jupyter lab notebooks/netflix_analysis.ipynb
+```
 
-## 🚀 Key Improvements & Features
+The country comparison also runs with the Python standard library alone.
 
-* **Robust Data Cleaning:** Implemented a strategy to handle missing values (imputation for categorical data, removal for critical metadata) instead of generic filling.
-* **Advanced Parsing:** Correctly handled multi-country productions (splitting strings) to avoid skewed geographical statistics.
-* **Time-Series Analysis:** Converted raw dates into datetime objects to track content growth accurately.
-* **Professional Visualization:** Used a custom color palette compliant with Netflix's brand identity.
+```bash
+python catalogue.py --output catalogue.json
+python -m unittest -v
+```
 
-## 📊 Insights Summary
+## Count co-productions
 
-1.  **Content Strategy:** Movies still dominate the platform (~70%), but TV Show production has seen a sharper increase in recent years.
-2.  **Geographical Reach:** While the USA leads, there is a significant and growing contribution from India and the UK.
-3.  **Content Duration:** The "Golden Standard" for movies on the platform sits firmly between 90 and 100 minutes.
+A title listing France and Belgium adds one mention to each country, or contributes half a credit to each when one title has a total weight of one. Blank country fields are reported separately. Country labels come from the source metadata. These counts describe the file and do not measure audiences, production budgets, business strategy or today's catalogue. The timeline uses addition dates rather than release dates and 2021 is a partial year.
 
-## 🛠️ How to Run
-
-1.  Clone the repository:
-    ```bash
-    git clone [https://github.com/ArmelKI/Netflix_data_analysis_V2.git](https://github.com/ArmelKI/Netflix_data_analysis_V2.git)
-    ```
-2.  Install dependencies:
-    ```bash
-    pip install -r requirements.txt
-    ```
-3.  Launch Jupyter Notebook:
-    ```bash
-    jupyter notebook notebooks/netflix_analysis.ipynb
-    ```
-
-## 👤 Author
-
-**Armel Stéphane Novak KI** *Engineering Student @ Télécom Nancy | Data Science Enthusiast*
-
----
-*Data Source: Kaggle*
+Source [Netflix Movies and TV Shows, Shivam Bansal](https://www.kaggle.com/datasets/shivamb/netflix-shows) (version 5, CC0).
